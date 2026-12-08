@@ -1,329 +1,157 @@
-# 📚 [nama aplikasi]
+# KostKu — Sistem Informasi Manajemen Kost
 
-Aplikasi [nama aplikasi] merupakan aplikasi berbasis Java yang dikembangkan untuk memenuhi Tugas Besar mata kuliah Pemrograman Berorientasi Objek (PBO).
+KostKu adalah aplikasi desktop berbasis Java yang dikembangkan untuk membantu proses pengelolaan kost, mulai dari pengelolaan kamar, fasilitas, penyewaan, hingga pembayaran.
 
-Aplikasi ini digunakan untuk membantu proses pengelolaan data perpustakaan, mulai dari data buku, kategori, anggota, petugas, hingga transaksi peminjaman dan pengembalian buku.
+Proyek ini dibuat sebagai tugas besar mata kuliah Pemrograman Berorientasi Objek (PBO).
 
-Aplikasi dikembangkan menggunakan konsep Object-Oriented Programming (OOP) serta terintegrasi dengan database MySQL untuk menyimpan dan mengelola data secara terstruktur.
+**Status Proyek:** Dalam Pengembangan
 
----
+## 1. Tujuan Proyek
 
-## 📌 Daftar Isi
+KostKu bertujuan mempermudah pemilik kost dalam mengelola properti dan transaksi penyewaan, sekaligus membantu penyewa mendapatkan informasi kamar kost dan melakukan proses penyewaan dengan lebih terorganisasi.
 
-- [Tentang Aplikasi](#-tentang-aplikasi)
-- [Latar Belakang](#-latar-belakang)
-- [Tujuan](#-tujuan)
-- [Fitur Aplikasi](#-fitur-aplikasi)
-- [Teknologi yang Digunakan](#-teknologi-yang-digunakan)
-- [Konsep OOP yang Diterapkan](#-konsep-oop-yang-diterapkan)
-- [Struktur Project](#-struktur-project)
-- [Database](#-database)
-- [Persyaratan Sistem](#-persyaratan-sistem)
-- [Instalasi dan Konfigurasi](#-instalasi-dan-konfigurasi)
-- [Cara Menjalankan Aplikasi](#-cara-menjalankan-aplikasi)
-- [Pengujian](#-pengujian)
-- [Dokumentasi Tampilan](#-dokumentasi-tampilan)
-- [Tim Pengembang](#-tim-pengembang)
-- [Lisensi](#-lisensi)
-
----
-
-## 📖 Tentang Aplikasi
-
-**[NAMA APLIKASI]** merupakan aplikasi yang dirancang untuk [JELASKAN FUNGSI UTAMA APLIKASI].
-
-Aplikasi ini memiliki beberapa modul pengelolaan data yang saling terhubung melalui database relasional. Pengguna dapat melakukan proses penambahan, penampilan, perubahan, dan penghapusan data (CRUD).
-
-Aplikasi juga menerapkan konsep OOP seperti Encapsulation, Inheritance, Polymorphism, Abstract Class, Interface, Comparable, dan Comparator.
-
-## 🎯 Latar Belakang
-
-[JELASKAN MASALAH YANG MENJADI ALASAN PEMBUATAN APLIKASI.]
-
-Contoh:
-
-Pengelolaan data perpustakaan secara manual dapat menyebabkan kesulitan dalam pencatatan buku, pengelolaan anggota, serta pemantauan transaksi peminjaman dan pengembalian. Oleh karena itu, diperlukan sebuah aplikasi yang dapat membantu proses pengelolaan tersebut secara terkomputerisasi.
-
-## 🎯 Tujuan
-
-Tujuan pengembangan aplikasi ini adalah:
-
-1. Membantu pengelolaan data secara terstruktur.
-2. Mempermudah proses penambahan, pencarian, perubahan, dan penghapusan data.
-3. Mengelola hubungan data menggunakan database relasional.
-4. Menerapkan konsep Object-Oriented Programming dalam pengembangan aplikasi Java.
-5. Menghasilkan aplikasi yang mudah digunakan dan dikembangkan.
-
-## ✨ Fitur Aplikasi
-
-Berikut fitur utama yang tersedia:
-
-| No. | Fitur | Deskripsi |
-|---|---|---|
-| 1 | Kelola Data [Master] | Menambah, menampilkan, mengubah, dan menghapus data master |
-| 2 | Kelola Data [Anak] | Mengelola data yang berelasi dengan tabel master |
-| 3 | Pencarian Data | Mencari data berdasarkan kata kunci atau ID |
-| 4 | Transaksi | Mengelola proses transaksi aplikasi |
-| 5 | Validasi Data | Memeriksa data sebelum disimpan |
-| 6 | Pengurutan Data | Mengurutkan data berdasarkan kriteria tertentu |
-| 7 | [Fitur Tambahan] | [Deskripsi fitur tambahan] |
-
-### Hak Akses Pengguna
-
-| Pengguna | Hak Akses |
-|---|---|
-| Admin | Mengelola seluruh data sesuai kewenangan |
-| Petugas | Mengelola data operasional |
-| [Pengguna Lain] | [Hak akses yang tersedia] |
-
-*Sesuaikan tabel ini dengan hak akses yang benar-benar diterapkan.*
-
-## 🛠️ Teknologi yang Digunakan
+## 2. Teknologi yang Digunakan
 
 | Teknologi | Kegunaan |
 |---|---|
-| Java | Bahasa pemrograman utama |
-| JDK [VERSI] | Menjalankan aplikasi Java |
-| MySQL | Sistem manajemen database |
-| JDBC | Menghubungkan aplikasi Java dengan database |
-| [Swing/JavaFX/Console] | Antarmuka aplikasi |
-| [IDE] | Lingkungan pengembangan |
-| Git & GitHub | Pengelolaan versi dan kolaborasi |
+| Java (JDK 27) | Bahasa pemrograman utama |
+| Java Swing | Pembuatan antarmuka desktop |
+| MySQL | Sistem manajemen basis data |
+| JDBC | Menghubungkan aplikasi dengan database |
+| Visual Studio Code | IDE untuk pengembangan |
+| Git dan GitHub | Version control dan kolaborasi tim |
 
-## 🧩 Konsep OOP yang Diterapkan
+Proyek dibuat menggunakan Java Project tanpa Maven atau Gradle.
 
-Aplikasi ini menerapkan konsep Object-Oriented Programming sebagai berikut:
+## 3. Pengguna Sistem
 
-| Konsep | Penerapan dalam Aplikasi |
-|---|---|
-| Encapsulation | Menggunakan atribut private serta getter, setter, dan validasi |
-| Inheritance | [NAMA SUBCLASS] mewarisi [NAMA SUPERCLASS] |
-| Polymorphism | Menggunakan overriding agar method memiliki perilaku sesuai objek |
-| Abstract Class | [NAMA ABSTRACT CLASS] menjadi dasar class turunannya |
-| Interface | [NAMA INTERFACE] mendefinisikan kemampuan yang harus diterapkan |
-| Comparable | Mengurutkan objek berdasarkan kriteria utama |
-| Comparator | Mengurutkan objek berdasarkan kriteria alternatif |
+KostKu memiliki dua jenis pengguna:
 
-### Contoh Penerapan
+- **Pemilik Kost:** Mengelola kamar, fasilitas, informasi penyewa, transaksi sewa, dan verifikasi pembayaran.
+- **Penyewa:** Melihat informasi kamar dan fasilitas, mengajukan penyewaan, serta mengirimkan bukti pembayaran.
 
-**Encapsulation:** Atribut pada class model dibuat private agar akses data dikontrol melalui method.
+## 4. Rencana Fitur
 
-**Inheritance:** Class turunan menggunakan `extends` untuk mewarisi atribut dan method dari superclass.
+Fitur yang direncanakan dalam aplikasi KostKu meliputi:
 
-**Polymorphism:** Method overriding memungkinkan pemanggilan method yang sama menghasilkan perilaku berbeda berdasarkan objek sebenarnya.
+1. Registrasi dan login pengguna.
+2. Pengelolaan data kamar kost.
+3. Pengelolaan fasilitas kamar.
+4. Pencarian dan informasi kamar kost.
+5. Pengajuan dan pengelolaan penyewaan.
+6. Pengelolaan pembayaran dan unggah bukti pembayaran.
+7. Verifikasi pembayaran oleh pemilik kost.
 
-**Abstract Class:** Digunakan sebagai dasar class yang tidak dibuat menjadi objek secara langsung.
+Catatan: Fitur-fitur tersebut merupakan ruang lingkup pengembangan dan belum seluruhnya tersedia.
 
-**Interface:** Digunakan untuk mendefinisikan kontrak perilaku yang harus dimiliki class implementasi.
+## 5. Rancangan Database
 
-**Comparable dan Comparator:** Digunakan untuk mengatur pengurutan objek berdasarkan kriteria tertentu.
+Database KostKu dirancang menggunakan enam tabel utama:
 
-*Ganti nama class dan penjelasan contoh sesuai implementasi source code sebenarnya.*
+| No. | Nama Tabel | Keterangan |
+|---|---|---|
+| 1 | USER | Menyimpan data pengguna |
+| 2 | KAMAR | Menyimpan informasi kamar |
+| 3 | FASILITAS | Menyimpan data fasilitas |
+| 4 | KAMAR_FASILITAS | Menghubungkan kamar dengan fasilitas |
+| 5 | SEWA | Menyimpan transaksi penyewaan |
+| 6 | PEMBAYARAN | Menyimpan informasi pembayaran |
 
-## 📁 Struktur Project
+## 6. Struktur Folder
 
 ```text
-nama-project/
-│
-├── src/
-│   └── main/
-│       └── java/
-│           └── [nama-package]/
-│               ├── Main.java
-│               ├── config/
-│               │   └── DatabaseConnection.java
-│               ├── model/
-│               ├── dao/
-│               ├── service/
-│               ├── view/
-│               └── util/
-│
+KostKu/
+├── .vscode/
+│   └── settings.json
 ├── database/
-│   ├── database.sql
-│   └── sample_data.sql
-│
-├── docs/
-│   ├── ERD.png
-│   ├── ClassDiagram.png
-│   └── dokumentasi.pdf
-│
-├── screenshots/
-│
-├── README.md
-└── .gitignore
+├── lib/
+├── src/
+│   └── id/
+│       └── ac/
+│           └── telkom/
+│               └── kostku/
+│                   ├── config/
+│                   ├── controller/
+│                   ├── dao/
+│                   ├── interfaces/
+│                   ├── model/
+│                   ├── service/
+│                   ├── util/
+│                   ├── view/
+│                   └── App.java
+├── .gitignore
+└── README.md
 ```
 
-*Struktur di atas merupakan contoh. Sesuaikan dengan struktur project yang benar-benar digunakan.*
+### Penjelasan Package
 
-## 🗄️ Database
+| Package | Fungsi |
+|---|---|
+| config | Konfigurasi aplikasi dan koneksi database |
+| controller | Mengatur proses dan alur aplikasi |
+| dao | Mengelola operasi akses database |
+| interfaces | Menyimpan interface yang digunakan dalam aplikasi |
+| model | Menyimpan class model dan representasi data |
+| service | Menangani logika bisnis aplikasi |
+| util | Menyimpan class pendukung dan fungsi utilitas |
+| view | Menyimpan tampilan antarmuka Java Swing |
 
-Aplikasi menggunakan database **MySQL** dengan nama database:
+Folder `bin` digunakan untuk menyimpan hasil kompilasi Java dan tidak dimasukkan ke repository Git.
 
-```sql
-[nama_database]
-```
+## 7. Persiapan Pengembangan
 
-### Daftar Tabel
+Sebelum menjalankan proyek, pastikan perangkat telah memiliki:
 
-| No. | Nama Tabel | Fungsi |
-|---|---|---|
-| 1 | [tabel_master] | Menyimpan data utama |
-| 2 | [tabel_anak] | Menyimpan data yang berelasi dengan tabel master |
-| 3 | [tabel_transaksi] | Menyimpan data transaksi |
-| 4 | [tabel_detail] | Menyimpan detail transaksi jika diperlukan |
+- JDK 27.
+- Visual Studio Code.
+- Extension Pack for Java.
+- MySQL Server.
+- MySQL JDBC Driver.
 
-### Entity Relationship Diagram (ERD)
+### Langkah Menjalankan Proyek
 
-![Entity Relationship Diagram](docs/ERD.png)
+1. Clone repository KostKu dari GitHub.
+2. Buka folder `KostKu` menggunakan Visual Studio Code.
+3. Pastikan konfigurasi Java sudah terbaca oleh VS Code.
+4. Letakkan file MySQL JDBC Driver berekstensi `.jar` ke dalam folder `lib`.
+5. Sesuaikan konfigurasi koneksi database setelah file konfigurasi tersedia.
+6. Jalankan class `App.java` melalui VS Code.
 
-ERD menggambarkan hubungan antartabel, primary key, foreign key, serta kardinalitas relasi dalam database.
+## 8. Kolaborasi Tim
 
-### File Database
+Pengembangan dilakukan secara kolaboratif menggunakan Git dan GitHub.
 
-File SQL untuk membuat struktur database dan mengisi data awal tersedia pada folder:
+Setiap anggota mengerjakan tugas pada branch masing-masing. Setelah pekerjaan selesai dan diperiksa, perubahan dapat digabungkan ke branch `main`.
+
+Branch utama:
 
 ```text
-database/
-├── database.sql
-└── sample_data.sql
+main
 ```
 
-## 💻 Persyaratan Sistem
-
-Sebelum menjalankan aplikasi, pastikan perangkat sudah memiliki:
-
-- Java Development Kit (JDK) versi [VERSI].
-- MySQL Server versi [VERSI].
-- MySQL Workbench atau aplikasi pengelola database lainnya.
-- IDE Java seperti IntelliJ IDEA atau NetBeans.
-- Library JDBC atau dependency MySQL Connector/J.
-- Git untuk mengambil source code dari repository.
-
-## ⚙️ Instalasi dan Konfigurasi
-
-### 1. Clone Repository
-
-Jalankan perintah berikut pada terminal:
-
-```bash
-git clone [URL_REPOSITORY]
-```
-
-Masuk ke direktori project:
-
-```bash
-cd [NAMA_PROJECT]
-```
-
-### 2. Membuat Database
-
-Buka MySQL Workbench atau terminal MySQL.
-
-Jalankan file SQL berikut:
+Contoh branch pengembangan:
 
 ```text
-database/database.sql
+feat/fikrii-sewa-pembayaran
+feat/silvi-database-model
+feat/radika-auth-dashboard
 ```
 
-Apabila tersedia data awal, jalankan juga:
+**Aturan kolaborasi:**
+- Jangan mengerjakan fitur langsung di branch `main`.
+- Gunakan branch masing-masing untuk pengembangan.
+- Lakukan commit secara teratur dengan pesan yang jelas.
+- Lakukan pengujian sebelum menggabungkan perubahan.
+- Jangan memasukkan file hasil kompilasi `.class` atau folder `bin` ke repository.
 
-```text
-database/sample_data.sql
-```
+## 9. Tim Pengembang
 
-Pastikan database dan seluruh tabel berhasil dibuat.
+Proyek KostKu dikembangkan oleh:
 
-### 3. Konfigurasi Koneksi Database
-
-Sesuaikan konfigurasi koneksi database pada file:
-
-```text
-src/main/java/[nama-package]/config/DatabaseConnection.java
-```
-
-Contoh konfigurasi:
-
-```java
-private static final String URL =
-    "jdbc:mysql://localhost:3306/[nama_database]";
-
-private static final String USER = "[USERNAME_DATABASE]";
-
-private static final String PASSWORD = "[PASSWORD_DATABASE]";
-```
-
-**Catatan keamanan:** Jangan mengunggah password database pribadi ke repository publik. Gunakan konfigurasi lokal atau environment variable jika diperlukan.
-
-### 4. Konfigurasi Library
-
-Pastikan MySQL Connector/J sudah ditambahkan ke project melalui pengelola dependency atau library IDE.
-
-## ▶️ Cara Menjalankan Aplikasi
-
-1. Buka project menggunakan IDE yang digunakan.
-2. Pastikan JDK telah dikonfigurasi.
-3. Pastikan MySQL Server sedang berjalan.
-4. Pastikan database telah dibuat dan koneksi sudah sesuai.
-5. Pastikan dependency JDBC sudah tersedia.
-6. Jalankan file `Main.java`.
-7. Aplikasi siap digunakan.
-
-## 🧪 Pengujian
-
-Pengujian dilakukan untuk memastikan setiap fitur berjalan sesuai kebutuhan.
-
-| No. | Fitur yang Diuji | Hasil yang Diharapkan |
-|---|---|---|
-| 1 | Tambah data | Data berhasil disimpan |
-| 2 | Tampilkan data | Data berhasil ditampilkan |
-| 3 | Cari data | Data sesuai kata kunci ditemukan |
-| 4 | Ubah data | Perubahan berhasil disimpan |
-| 5 | Hapus data | Data berhasil dihapus sesuai aturan relasi |
-| 6 | Validasi input | Input yang tidak valid ditolak |
-| 7 | Koneksi database | Aplikasi dapat terhubung ke MySQL |
-| 8 | Proses transaksi | Transaksi berjalan dan data tetap konsisten |
-| 9 | Pengurutan data | Data terurut sesuai kriteria |
-
-### Hasil Pengujian
-
-[Tambahkan hasil pengujian aktual, screenshot, atau laporan pengujian setelah seluruh fitur selesai diuji.]
-
-## 🖼️ Dokumentasi Tampilan
-
-Berikut dokumentasi tampilan aplikasi:
-
-### Halaman Utama
-
-![Halaman Utama](screenshots/dashboard.png)
-
-### Halaman Data [Master]
-
-![Halaman Data Master](screenshots/data-master.png)
-
-### Halaman Data [Anak]
-
-![Halaman Data Anak](screenshots/data-anak.png)
-
-### Halaman Transaksi
-
-![Halaman Transaksi](screenshots/transaksi.png)
-
-*Tambahkan gambar sesuai fitur dan tampilan yang benar-benar tersedia.*
-
-## 👨‍💻 Tim Pengembang
-
-Proyek ini dikembangkan oleh:
-
-| No. | Nama | NIM | Peran |
-|---|---|---|---|
-| 1 | [Nama Anggota 1] | [NIM] | [Peran] |
-| 2 | Fikrii Abdillah Khoiristi | 607062500032 | [Peran] |
-| 3 | [Nama Anggota 3] | [NIM] | [Peran] |
-
-## 📄 Lisensi
-
-Proyek ini dibuat untuk keperluan akademik sebagai bagian dari Tugas Besar mata kuliah Pemrograman Berorientasi Objek (PBO).
+- Silvi Nurfazri
+- Fikrii Abdillah Khoiristi
+- Radika Putra Sinampe
 
 ---
 
-**Dibuat sebagai Tugas Besar Pemrograman Berorientasi Objek (PBO).**
+**KostKu — Simplifying Boarding House Management.**
