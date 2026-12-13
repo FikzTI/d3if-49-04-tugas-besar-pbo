@@ -38,7 +38,6 @@ public class SewaTanggalComparator implements Comparator<Sewa> {
             return -1;
         }
 
-        // Membandingkan hasil dari tanggal 1 dengan tanggal 2 dan diurutkan sesuai tanggal pertama
         return tanggal1.compareTo(tanggal2);
     }
 }
