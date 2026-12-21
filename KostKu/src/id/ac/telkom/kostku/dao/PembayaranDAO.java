@@ -1,6 +1,8 @@
 package id.ac.telkom.kostku.dao;
 
 import id.ac.telkom.kostku.model.Pembayaran;
+import id.ac.telkom.kostku.model.PembayaranBulanan;
+import id.ac.telkom.kostku.model.PembayaranTahunan;
 import id.ac.telkom.kostku.util.IdUtil;
 import java.math.BigDecimal;
 import java.sql.Connection;
@@ -162,7 +164,12 @@ public class PembayaranDAO {
     }
 
     private Pembayaran ubahKeObjek(ResultSet rs) throws SQLException {
-        Pembayaran pembayaran = Pembayaran.untukJumlahBulan(rs.getInt("jumlahBulanDibayar"));
+        Pembayaran pembayaran;
+        if (rs.getInt("jumlahBulanDibayar") == 1) {
+            pembayaran = new PembayaranBulanan();
+        } else {
+            pembayaran = new PembayaranTahunan();
+        }
         pembayaran.setIdBayar(String.valueOf(rs.getLong("idBayar")));
         pembayaran.setIdSewa(String.valueOf(rs.getLong("idSewa")));
         pembayaran.setTerminKe(rs.getInt("terminKe"));

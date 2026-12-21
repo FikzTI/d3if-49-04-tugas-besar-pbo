@@ -22,17 +22,6 @@ public class SewaService {
     private final PembayaranDAO pembayaranDAO;
     private final PembayaranService pembayaranService;
 
-    public SewaService(SewaDAO sewaDAO) {
-        if (sewaDAO == null) {
-            throw new IllegalArgumentException("SewaDAO tidak boleh kosong");
-        }
-        this.connection = null;
-        this.sewaDAO = sewaDAO;
-        this.kamarDAO = null;
-        this.pembayaranDAO = null;
-        this.pembayaranService = null;
-    }
-
     public SewaService(Connection connection, SewaDAO sewaDAO, KamarDAO kamarDAO,
             PembayaranDAO pembayaranDAO, PembayaranService pembayaranService) {
         if (connection == null || sewaDAO == null || kamarDAO == null
@@ -63,9 +52,6 @@ public class SewaService {
     public Sewa ajukanSewa(User penyewa, String idKamar, LocalDate tanggalSewa, int durasiSewa)
             throws SQLException {
         AuthService.wajibPenyewa(penyewa);
-        if (connection == null || kamarDAO == null || pembayaranService == null) {
-            throw new IllegalStateException("Service sewa belum dikonfigurasi dengan koneksi lengkap");
-        }
         validasiDurasi(durasiSewa);
 
         Kamar kamar = kamarDAO.cariById(idKamar);
@@ -98,15 +84,12 @@ public class SewaService {
 
             connection.commit();
             return sewaBaru;
-        } catch (Exception e) {
+        } catch (SQLException e) {
             connection.rollback();
-            if (e instanceof SQLException) {
-                throw (SQLException) e;
-            }
-            if (e instanceof RuntimeException) {
-                throw (RuntimeException) e;
-            }
-            throw new SQLException(e.getMessage(), e);
+            throw e;
+        } catch (RuntimeException e) {
+            connection.rollback();
+            throw e;
         } finally {
             connection.setAutoCommit(autoCommitAwal);
         }
@@ -114,9 +97,6 @@ public class SewaService {
 
     public void selesaikanSewa(User pemilik, String idSewa) throws SQLException {
         AuthService.wajibPemilik(pemilik);
-        if (connection == null || kamarDAO == null || pembayaranDAO == null) {
-            throw new IllegalStateException("Service sewa belum dikonfigurasi dengan koneksi lengkap");
-        }
 
         Sewa sewa = cariSewaById(idSewa);
         if (sewa == null) {
@@ -151,12 +131,9 @@ public class SewaService {
             connection.setAutoCommit(false);
             kamarDAO.ubahStatus(kamar.getIdKamar(), Kamar.STATUS_KOSONG, Kamar.SEWA_SELESAI);
             connection.commit();
-        } catch (Exception e) {
+        } catch (SQLException e) {
             connection.rollback();
-            if (e instanceof SQLException) {
-                throw (SQLException) e;
-            }
-            throw new SQLException(e.getMessage(), e);
+            throw e;
         } finally {
             connection.setAutoCommit(autoCommitAwal);
         }
@@ -164,9 +141,6 @@ public class SewaService {
 
     public void batalkanSewa(User pemilik, String idSewa) throws SQLException {
         AuthService.wajibPemilik(pemilik);
-        if (connection == null || kamarDAO == null || pembayaranDAO == null) {
-            throw new IllegalStateException("Service sewa belum dikonfigurasi dengan koneksi lengkap");
-        }
 
         Sewa sewa = cariSewaById(idSewa);
         if (sewa == null) {
@@ -187,12 +161,9 @@ public class SewaService {
             kamarDAO.ubahStatus(sewa.getIdKamar(), Kamar.STATUS_KOSONG, Kamar.SEWA_TERSEDIA);
             sewaDAO.hapus(idSewa);
             connection.commit();
-        } catch (Exception e) {
+        } catch (SQLException e) {
             connection.rollback();
-            if (e instanceof SQLException) {
-                throw (SQLException) e;
-            }
-            throw new SQLException(e.getMessage(), e);
+            throw e;
         } finally {
             connection.setAutoCommit(autoCommitAwal);
         }
@@ -251,7 +222,9 @@ public class SewaService {
                 || !lama.getIdUserPenyewa().equals(sewa.getIdUserPenyewa())) {
             throw new IllegalArgumentException("Sewa tidak ditemukan, atau kamar/penyewa diganti");
         }
-        for (Pembayaran p : pembayaranDAO.cariByIdSewa(lama.getIdSewa())) {
+        List<Pembayaran> pembayaranLama = pembayaranDAO.cariByIdSewa(lama.getIdSewa());
+        for (int i = 0; i < pembayaranLama.size(); i++) {
+            Pembayaran p = pembayaranLama.get(i);
             if (!Pembayaran.BELUM_DIBAYAR.equals(p.getStatusVerifikasi())) {
                 throw new IllegalStateException("Sewa yang sudah ada pembayaran tidak dapat diubah");
             }
@@ -266,7 +239,10 @@ public class SewaService {
             pembayaranService.tambahJadwalPembayaran(
                     pembayaranService.buatJadwalPembayaran(sewa, kamar.getHargaPerBulan()));
             connection.commit();
-        } catch (SQLException | RuntimeException e) {
+        } catch (SQLException e) {
+            connection.rollback();
+            throw e;
+        } catch (RuntimeException e) {
             connection.rollback();
             throw e;
         } finally {
