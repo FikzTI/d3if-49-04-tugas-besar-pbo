@@ -1,0 +1,156 @@
+
+@startuml
+title CLASS DIAGRAM KOSTKU
+
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+' =========================
+' USER
+' =========================
+
+abstract class User {
+    - String idUser
+    - String nama
+    - String email
+    - String password
+    - String noHp
+    - String roleUser
+    - String fotoUser
+    + login(): boolean
+    + logout(): void
+    + ubahProfil(): void
+}
+
+class PemilikKost {
+    + kelolaKamar(): void
+    + kelolaFasilitas(): void
+    + kelolaPenyewa(): void
+    + kelolaSewa(): void
+    + verifikasiPembayaran(): void
+    + lihatLaporanKeuangan(): void
+}
+
+class Penyewa {
+    + cariKamar(): void
+    + ajukanSewa(): void
+    + lihatStatusSewa(): void
+    + lakukanPembayaran(): void
+}
+
+User <|-- PemilikKost
+User <|-- Penyewa
+
+' =========================
+' KAMAR
+' =========================
+
+class Kamar {
+    - String idKamar
+    - String nomorKamar
+    - BigDecimal hargaPerBulan
+    - String deskripsi
+    - String statusKamar
+    - String statusSewa
+    - String idUserPemilik
+    + tambahKamar(): void
+    + ubahKamar(): void
+    + hapusKamar(): void
+    + lihatKamar(): void
+}
+
+' =========================
+' FASILITAS
+' =========================
+
+class Fasilitas {
+    - String idFasilitas
+    - String namaFasilitas
+    - String keterangan
+    + tambahFasilitas(): void
+    + ubahFasilitas(): void
+    + hapusFasilitas(): void
+    + lihatFasilitas(): void
+}
+
+' =========================
+' SEWA
+' =========================
+
+class Sewa {
+    - String idSewa
+    - String idUserPenyewa
+    - String idKamar
+    - Date tanggalSewa
+    - int durasiSewa
+    + ajukanSewa(): void
+    + ubahSewa(): void
+    + batalkanSewa(): void
+}
+
+' =========================
+' PEMBAYARAN
+' =========================
+
+abstract class Pembayaran {
+    - String idBayar
+    - String idSewa
+    - BigDecimal nominal
+    - Date tanggalBayar
+    - Date tanggalJatuhTempo
+    - String buktiBayar
+    - String statusVerifikasi
+    - String keterangan
+    + uploadBukti(): void
+    + verifikasiPembayaran(): void
+    {abstract} + hitungNominal(): BigDecimal
+}
+
+class PembayaranBulanan {
+    + hitungNominal(): BigDecimal
+}
+
+class PembayaranTahunan {
+    + hitungNominal(): BigDecimal
+}
+
+Pembayaran <|-- PembayaranBulanan
+Pembayaran <|-- PembayaranTahunan
+
+' =========================
+' INTERFACE
+' =========================
+
+interface TransaksiKeuangan {
+    + hitungNominal(BigDecimal, int): BigDecimal
+    + validasiNominal(BigDecimal, BigDecimal): boolean
+}
+
+TransaksiKeuangan <|.. Pembayaran
+
+' =========================
+' RELASI PEMILIK KOST
+' =========================
+
+PemilikKost "1" --> "0..*" Kamar : mengelola
+PemilikKost "1" --> "0..*" Fasilitas : mengelola
+PemilikKost "1" --> "0..*" Penyewa : mengelola
+PemilikKost "1" --> "0..*" Sewa : mengelola
+PemilikKost "1" --> "0..*" Pembayaran : memverifikasi
+
+' =========================
+' RELASI SEWA
+' =========================
+
+Penyewa "1" --> "0..*" Sewa : mengajukan
+Kamar "1" --> "0..*" Sewa : disewa
+Sewa "1" --> "1..*" Pembayaran : memiliki
+
+' =========================
+' RELASI FASILITAS
+' =========================
+
+Kamar "0..*" -- "0..*" Fasilitas : memiliki
+
+@enduml
