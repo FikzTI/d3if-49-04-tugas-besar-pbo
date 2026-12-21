@@ -1,24 +1,19 @@
-
 package id.ac.telkom.kostku.util;
 
-import java.util.Comparator;
-import java.time.LocalDate;
-
 import id.ac.telkom.kostku.model.Sewa;
+import java.time.LocalDate;
+import java.util.Comparator;
 
 public class SewaTanggalComparator implements Comparator<Sewa> {
 
     @Override
     public int compare(Sewa sewa1, Sewa sewa2) {
-
         if (sewa1 == null && sewa2 == null) {
             return 0;
         }
-
         if (sewa1 == null) {
             return 1;
         }
-
         if (sewa2 == null) {
             return -1;
         }
@@ -29,11 +24,9 @@ public class SewaTanggalComparator implements Comparator<Sewa> {
         if (tanggal1 == null && tanggal2 == null) {
             return 0;
         }
-
         if (tanggal1 == null) {
             return 1;
         }
-
         if (tanggal2 == null) {
             return -1;
         }
