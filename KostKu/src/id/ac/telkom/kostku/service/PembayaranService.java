@@ -5,6 +5,8 @@ import id.ac.telkom.kostku.dao.PembayaranDAO;
 import id.ac.telkom.kostku.dao.SewaDAO;
 import id.ac.telkom.kostku.model.Kamar;
 import id.ac.telkom.kostku.model.Pembayaran;
+import id.ac.telkom.kostku.model.PembayaranBulanan;
+import id.ac.telkom.kostku.model.PembayaranTahunan;
 import id.ac.telkom.kostku.model.Sewa;
 import id.ac.telkom.kostku.model.User;
 import java.io.File;
@@ -26,16 +28,6 @@ public class PembayaranService {
     private final PembayaranDAO pembayaranDAO;
     private final SewaDAO sewaDAO;
     private final KamarDAO kamarDAO;
-
-    public PembayaranService(PembayaranDAO pembayaranDAO) {
-        if (pembayaranDAO == null) {
-            throw new IllegalArgumentException("PembayaranDAO tidak boleh null");
-        }
-        this.connection = null;
-        this.pembayaranDAO = pembayaranDAO;
-        this.sewaDAO = null;
-        this.kamarDAO = null;
-    }
 
     public PembayaranService(Connection connection, PembayaranDAO pembayaranDAO,
             SewaDAO sewaDAO, KamarDAO kamarDAO) {
@@ -78,7 +70,12 @@ public class PembayaranService {
 
     private Pembayaran buatTermin(String idSewa, int terminKe, int jumlahBulan,
             LocalDate jatuhTempo, BigDecimal hargaPerBulan) {
-        Pembayaran tagihan = Pembayaran.untukJumlahBulan(jumlahBulan);
+        Pembayaran tagihan;
+        if (jumlahBulan == 1) {
+            tagihan = new PembayaranBulanan();
+        } else {
+            tagihan = new PembayaranTahunan();
+        }
         tagihan.setIdSewa(idSewa);
         tagihan.setTerminKe(terminKe);
         tagihan.setTanggalJatuhTempo(jatuhTempo);
@@ -168,25 +165,15 @@ public class PembayaranService {
             throw new IllegalArgumentException("Data pembayaran tidak ditemukan");
         }
 
-        Sewa sewa = null;
-        if (sewaDAO != null) {
-            sewa = sewaDAO.cariById(pembayaran.getIdSewa());
-            if (penyewa != null && (sewa == null || !sewa.getIdUserPenyewa().equals(penyewa.getIdUser()))) {
-                throw new SecurityException("Anda tidak berhak mengunggah bukti untuk transaksi sewa ini.");
-            }
+        Sewa sewa = sewaDAO.cariById(pembayaran.getIdSewa());
+        if (penyewa != null && (sewa == null || !sewa.getIdUserPenyewa().equals(penyewa.getIdUser()))) {
+            throw new SecurityException("Anda tidak berhak mengunggah bukti untuk transaksi sewa ini.");
         }
 
         // validasi dulu, baru salin berkas
         pembayaran.uploadBukti(pathBukti, LocalDateTime.now(), nominalDibayar);
         pembayaran.setBuktiBayar(
                 siapkanFileBukti(pembayaran.getIdSewa(), pembayaran.getTerminKe(), pathBukti));
-
-        if (connection == null || sewaDAO == null || kamarDAO == null) {
-            if (!pembayaranDAO.ubah(pembayaran)) {
-                throw new SQLException("Data bukti pembayaran gagal diperbarui");
-            }
-            return;
-        }
 
         boolean autoCommitAwal = connection.getAutoCommit();
         try {
@@ -204,12 +191,9 @@ public class PembayaranService {
             }
 
             connection.commit();
-        } catch (Exception e) {
+        } catch (SQLException e) {
             connection.rollback();
-            if (e instanceof SQLException) {
-                throw (SQLException) e;
-            }
-            throw new SQLException(e.getMessage(), e);
+            throw e;
         } finally {
             connection.setAutoCommit(autoCommitAwal);
         }
@@ -235,13 +219,6 @@ public class PembayaranService {
 
         pembayaran.verifikasiPembayaran(diterima, keterangan);
 
-        if (connection == null || sewaDAO == null || kamarDAO == null) {
-            if (!pembayaranDAO.ubah(pembayaran)) {
-                throw new SQLException("Status pembayaran gagal diperbarui");
-            }
-            return;
-        }
-
         boolean autoCommitAwal = connection.getAutoCommit();
         try {
             connection.setAutoCommit(false);
@@ -260,12 +237,9 @@ public class PembayaranService {
             }
 
             connection.commit();
-        } catch (Exception e) {
+        } catch (SQLException e) {
             connection.rollback();
-            if (e instanceof SQLException) {
-                throw (SQLException) e;
-            }
-            throw new SQLException(e.getMessage(), e);
+            throw e;
         } finally {
             connection.setAutoCommit(autoCommitAwal);
         }

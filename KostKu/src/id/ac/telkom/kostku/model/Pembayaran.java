@@ -37,17 +37,6 @@ public abstract class Pembayaran implements TransaksiKeuangan {
         this.statusVerifikasi = BELUM_DIBAYAR;
     }
 
-    // 1 bulan = tagihan bulanan, 6 bulan = termin kontrak tahunan
-    public static Pembayaran untukJumlahBulan(int jumlahBulan) {
-        if (jumlahBulan == PembayaranBulanan.BULAN) {
-            return new PembayaranBulanan();
-        }
-        if (jumlahBulan == PembayaranTahunan.BULAN) {
-            return new PembayaranTahunan();
-        }
-        throw new IllegalArgumentException("Jumlah bulan dibayar harus 1 atau 6");
-    }
-
     @Override
     public BigDecimal hitungNominal(BigDecimal hargaPerBulan, int jumlahBulanDibayar) {
         if (hargaPerBulan == null || hargaPerBulan.compareTo(BigDecimal.ZERO) <= 0) {
