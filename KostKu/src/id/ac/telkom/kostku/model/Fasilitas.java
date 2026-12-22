@@ -1,27 +1,22 @@
 package id.ac.telkom.kostku.model;
 
-public class Fasilitas {
+import id.ac.telkom.kostku.service.FasilitasService;
+import java.sql.SQLException;
 
+public class Fasilitas {
     private String idFasilitas;
     private String namaFasilitas;
     private String keterangan;
 
-    // Constructor kosong
     public Fasilitas() {
     }
 
-    // Constructor lengkap
-    public Fasilitas(
-            String idFasilitas,
-            String namaFasilitas,
-            String keterangan) {
-
+    public Fasilitas(String idFasilitas, String namaFasilitas, String keterangan) {
         this.idFasilitas = idFasilitas;
         setNamaFasilitas(namaFasilitas);
-        setKeterangan(keterangan);
+        this.keterangan = keterangan;
     }
 
-    // Getter dan Setter ID Fasilitas
     public String getIdFasilitas() {
         return idFasilitas;
     }
@@ -30,26 +25,38 @@ public class Fasilitas {
         this.idFasilitas = idFasilitas;
     }
 
-    // Getter dan Setter Nama Fasilitas
     public String getNamaFasilitas() {
         return namaFasilitas;
     }
 
     public void setNamaFasilitas(String namaFasilitas) {
         if (namaFasilitas == null || namaFasilitas.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Nama fasilitas tidak boleh kosong");
+            throw new IllegalArgumentException("Nama fasilitas tidak boleh kosong");
         }
-
-        this.namaFasilitas = namaFasilitas;
+        this.namaFasilitas = namaFasilitas.trim();
     }
 
-    // Getter dan Setter Keterangan
     public String getKeterangan() {
         return keterangan;
     }
 
     public void setKeterangan(String keterangan) {
         this.keterangan = keterangan;
+    }
+
+    public void tambahFasilitas(User pemilik, FasilitasService service) throws SQLException {
+        idFasilitas = service.tambahFasilitas(pemilik, namaFasilitas, keterangan).getIdFasilitas();
+    }
+
+    public void ubahFasilitas(User pemilik, FasilitasService service) throws SQLException {
+        service.ubahFasilitas(pemilik, idFasilitas, namaFasilitas, keterangan);
+    }
+
+    public void hapusFasilitas(User pemilik, FasilitasService service) throws SQLException {
+        service.hapusFasilitas(pemilik, idFasilitas);
+    }
+
+    public String lihatFasilitas() {
+        return namaFasilitas + (keterangan == null ? "" : " (" + keterangan + ")");
     }
 }

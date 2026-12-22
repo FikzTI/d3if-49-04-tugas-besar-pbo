@@ -1,86 +1,75 @@
 package id.ac.telkom.kostku.service;
 
+import id.ac.telkom.kostku.dao.FasilitasDAO;
+import id.ac.telkom.kostku.model.Fasilitas;
+import id.ac.telkom.kostku.model.User;
 import java.sql.SQLException;
 import java.util.List;
 
-import id.ac.telkom.kostku.dao.FasilitasDAO;
-import id.ac.telkom.kostku.model.Fasilitas;
-
 public class FasilitasService {
-
     private final FasilitasDAO fasilitasDAO;
 
     public FasilitasService(FasilitasDAO fasilitasDAO) {
-
         if (fasilitasDAO == null) {
-            throw new IllegalArgumentException(
-                    "FasilitasDAO tidak boleh kosong");
+            throw new IllegalArgumentException("FasilitasDAO tidak boleh null");
         }
-
         this.fasilitasDAO = fasilitasDAO;
     }
 
-    private void validasiFasilitas(Fasilitas fasilitas) {
-
-        if (fasilitas == null) {
-            throw new IllegalArgumentException(
-                    "Data fasilitas tidak boleh kosong");
-        }
-
-        if (fasilitas.getNamaFasilitas() == null
-                || fasilitas.getNamaFasilitas().trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Nama fasilitas tidak boleh kosong");
-        }
-    }
-
-    public boolean tambahFasilitas(Fasilitas fasilitas)
-            throws SQLException {
-
-        validasiFasilitas(fasilitas);
-
-        return fasilitasDAO.tambah(fasilitas);
-    }
-
-    public List<Fasilitas> cariSemuaFasilitas()
-            throws SQLException {
-
+    public List<Fasilitas> cariSemua() throws SQLException {
         return fasilitasDAO.cariSemua();
     }
 
-    public Fasilitas cariFasilitasById(String idFasilitas)
-            throws SQLException {
-
-        if (idFasilitas == null || idFasilitas.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "ID fasilitas tidak boleh kosong");
-        }
-
+    public Fasilitas cariById(String idFasilitas) throws SQLException {
         return fasilitasDAO.cariById(idFasilitas);
     }
 
-    public boolean ubahFasilitas(Fasilitas fasilitas)
+    public Fasilitas tambahFasilitas(User pemilik, String namaFasilitas, String keterangan)
             throws SQLException {
+        AuthService.wajibPemilik(pemilik);
 
-        validasiFasilitas(fasilitas);
-
-        if (fasilitas.getIdFasilitas() == null
-                || fasilitas.getIdFasilitas().trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "ID fasilitas diperlukan untuk perubahan data");
+        if (fasilitasDAO.cariByNama(namaFasilitas) != null) {
+            throw new IllegalArgumentException("Fasilitas '" + namaFasilitas + "' sudah ada");
         }
 
-        return fasilitasDAO.ubah(fasilitas);
+        Fasilitas fasilitas = new Fasilitas(null, namaFasilitas, keterangan);
+        if (!fasilitasDAO.tambah(fasilitas)) {
+            throw new SQLException("Gagal menambahkan fasilitas");
+        }
+        return fasilitas;
     }
 
-    public boolean hapusFasilitas(String idFasilitas)
+    public void ubahFasilitas(User pemilik, String idFasilitas, String namaFasilitas, String keterangan)
             throws SQLException {
+        AuthService.wajibPemilik(pemilik);
 
-        if (idFasilitas == null || idFasilitas.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "ID fasilitas tidak boleh kosong");
+        Fasilitas fasilitas = fasilitasDAO.cariById(idFasilitas);
+        if (fasilitas == null) {
+            throw new IllegalArgumentException("Data fasilitas tidak ditemukan");
         }
 
-        return fasilitasDAO.hapus(idFasilitas);
+        Fasilitas duplikat = fasilitasDAO.cariByNama(namaFasilitas);
+        if (duplikat != null && !duplikat.getIdFasilitas().equals(fasilitas.getIdFasilitas())) {
+            throw new IllegalArgumentException("Nama fasilitas '" + namaFasilitas + "' sudah digunakan");
+        }
+
+        fasilitas.setNamaFasilitas(namaFasilitas);
+        fasilitas.setKeterangan(keterangan);
+        if (!fasilitasDAO.ubah(fasilitas)) {
+            throw new SQLException("Gagal mengubah data fasilitas");
+        }
+    }
+
+    public void hapusFasilitas(User pemilik, String idFasilitas) throws SQLException {
+        AuthService.wajibPemilik(pemilik);
+
+        Fasilitas fasilitas = fasilitasDAO.cariById(idFasilitas);
+        if (fasilitas == null) {
+            throw new IllegalArgumentException("Data fasilitas tidak ditemukan");
+        }
+
+        if (!fasilitasDAO.hapus(idFasilitas)) {
+            throw new SQLException("Gagal menghapus fasilitas");
+        }
     }
 }

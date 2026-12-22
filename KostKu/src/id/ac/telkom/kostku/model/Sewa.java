@@ -1,5 +1,7 @@
 package id.ac.telkom.kostku.model;
 
+import id.ac.telkom.kostku.service.SewaService;
+import java.sql.SQLException;
 import java.time.LocalDate;
 
 public class Sewa {
@@ -12,12 +14,20 @@ public class Sewa {
     public Sewa() {
     }
 
-    public Sewa(String idSewa, String idUserPenyewa, String idKamar, LocalDate tanggalSewa, int durasiSewa) {
+    public Sewa(String idSewa, String idUserPenyewa, String idKamar,
+            LocalDate tanggalSewa, int durasiSewa) {
         this.idSewa = idSewa;
         setIdUserPenyewa(idUserPenyewa);
         setIdKamar(idKamar);
         setTanggalSewa(tanggalSewa);
         setDurasiSewa(durasiSewa);
+    }
+
+    public LocalDate getTanggalSelesai() {
+        if (tanggalSewa == null || durasiSewa <= 0) {
+            return null;
+        }
+        return tanggalSewa.plusMonths(durasiSewa);
     }
 
     public String getIdSewa() {
@@ -34,11 +44,9 @@ public class Sewa {
 
     public void setIdUserPenyewa(String idUserPenyewa) {
         if (idUserPenyewa == null || idUserPenyewa.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "ID penyewa tidak boleh kosong");
+            throw new IllegalArgumentException("ID penyewa tidak boleh kosong");
         }
-
-        this.idUserPenyewa = idUserPenyewa;
+        this.idUserPenyewa = idUserPenyewa.trim();
     }
 
     public String getIdKamar() {
@@ -47,11 +55,9 @@ public class Sewa {
 
     public void setIdKamar(String idKamar) {
         if (idKamar == null || idKamar.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "ID kamar tidak boleh kosong");
+            throw new IllegalArgumentException("ID kamar tidak boleh kosong");
         }
-
-        this.idKamar = idKamar;
+        this.idKamar = idKamar.trim();
     }
 
     public LocalDate getTanggalSewa() {
@@ -60,10 +66,8 @@ public class Sewa {
 
     public void setTanggalSewa(LocalDate tanggalSewa) {
         if (tanggalSewa == null) {
-            throw new IllegalArgumentException(
-                    "Tanggal sewa tidak boleh kosong");
+            throw new IllegalArgumentException("Tanggal sewa tidak boleh kosong");
         }
-
         this.tanggalSewa = tanggalSewa;
     }
 
@@ -73,10 +77,22 @@ public class Sewa {
 
     public void setDurasiSewa(int durasiSewa) {
         if (durasiSewa <= 0) {
-            throw new IllegalArgumentException(
-                    "Durasi sewa harus lebih dari 0 bulan");
+            throw new IllegalArgumentException("Durasi sewa harus lebih dari 0 bulan");
         }
-
         this.durasiSewa = durasiSewa;
+    }
+
+    public void ajukanSewa(User penyewa, SewaService service) throws SQLException {
+        Sewa tersimpan = service.ajukanSewa(penyewa, idKamar, tanggalSewa, durasiSewa);
+        idSewa = tersimpan.getIdSewa();
+        idUserPenyewa = tersimpan.getIdUserPenyewa();
+    }
+
+    public void ubahSewa(User pemilik, SewaService service) throws SQLException {
+        service.ubahSewa(pemilik, this);
+    }
+
+    public void batalkanSewa(User pemilik, SewaService service) throws SQLException {
+        service.batalkanSewa(pemilik, idSewa);
     }
 }
